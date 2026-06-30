@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Grok to Blogger",
+  "version": "1.0.0",
+  "description": "Convert Grok conversations to Blogger HTML format",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://x.com/i/grok?conversation=*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/i/grok?conversation=*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://x.com/i/grok?conversation=*"],
+      "js": ["lib/marked.min.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["sidebar/sidebar.html", "lib/marked.min.js", "lib/turndown.min.js"],
+      "matches": ["https://x.com/*"]
+    }
+  ],
+  "action": {
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}

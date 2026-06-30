@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <!-- 整体圆角切面背景，防止色块超出 -->
+  <clipPath id="icon-clip">
+    <rect x="0" y="0" width="512" height="512" rx="96" ry="96" />
+  </clipPath>
+  
+  <g clip-path="url(#icon-clip)">
+    <!-- 左侧背景 (Grok 深色) -->
+    <path d="M 0 0 L 320 0 L 192 512 L 0 512 Z" fill="#090a0f" />
+    
+    <!-- 右侧背景 (HTML5 橙色) -->
+    <path d="M 320 0 L 512 0 L 512 512 L 192 512 Z" fill="#e44d26" />
+    
+    <!-- 字母 G (Grok 侧: 极简单线) -->
+    <!-- 宽度 512 下, 线宽 24px, 相当于 128 下的 6px -->
+    <path d="M 170 190 A 64 64 0 1 0 170 322 L 170 256 L 130 256" 
+          fill="none" 
+          stroke="#ffffff" 
+          stroke-width="24" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+          
+    <!-- 字母 H (HTML 侧: 极简单线) -->
+    <path d="M 330 180 L 330 332 M 394 180 L 394 332 M 330 256 L 394 256" 
+          fill="none" 
+          stroke="#ffffff" 
+          stroke-width="24" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+  </g>
+</svg>
